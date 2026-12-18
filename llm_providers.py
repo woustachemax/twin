@@ -387,10 +387,11 @@ class AnthropicClient(BaseClient):
         super().__init__(provider, api_key, model)
         self.sdk = anthropic.Anthropic(api_key=api_key, max_retries=1)
 
-    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT):
+    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT, temperature=None):
+        extra = {} if temperature is None else {"temperature": temperature}
         try:
             response = self.sdk.with_options(timeout=timeout).messages.create(
-                model=self.model, max_tokens=max_tokens, system=system, messages=messages,
+                model=self.model, max_tokens=max_tokens, system=system, messages=messages, **extra,
             )
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
             raise ProviderError("auth", getattr(e, "message", str(e)))
@@ -405,7 +406,7 @@ class AnthropicClient(BaseClient):
 
 
 class ResponsesClient(BaseClient):
-    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT):
+    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT, temperature=None):
         spec = PROVIDERS[self.provider]
         body = {"model": self.model, "input": messages, "max_output_tokens": max(max_tokens, 16), **spec["extra"]}
         if system:
@@ -426,10 +427,12 @@ class ResponsesClient(BaseClient):
 
 
 class ChatClient(BaseClient):
-    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT):
+    def complete(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT, temperature=None):
         spec = PROVIDERS[self.provider]
         chat = ([{"role": "system", "content": system}] if system else []) + messages
         body = {"model": self.model, "messages": chat, "max_tokens": max_tokens, **spec["extra"]}
+        if temperature is not None:
+            body["temperature"] = temperature
         url = f"{spec['base_url']}/chat/completions"
         try:
             data = post_json(url, self.api_key, body, timeout)
@@ -447,10 +450,12 @@ class ChatClient(BaseClient):
         refused = bool(message.get("refusal")) or choice.get("finish_reason") == "content_filter"
         return content.strip(), refused
 
-    def complete_stream(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT):
+    def complete_stream(self, system, messages, max_tokens, timeout=CHAT_TIMEOUT, temperature=None):
         spec = PROVIDERS[self.provider]
         chat = ([{"role": "system", "content": system}] if system else []) + messages
         body = {"model": self.model, "messages": chat, "max_tokens": max_tokens, "stream": True, **spec["extra"]}
+        if temperature is not None:
+            body["temperature"] = temperature
         url = f"{spec['base_url']}/chat/completions"
         try:
             response = open_stream(url, self.api_key, body, timeout)

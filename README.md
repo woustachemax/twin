@@ -268,27 +268,30 @@ Closing the window before finishing quits Twin, and it starts from step 1 next t
 
 ## Usage
 
-| Action | How |
-|---|---|
-| Show or hide Twin | `Cmd+Shift+Space` from anywhere |
-| Ask something | Type in the box and press Return |
-| Move the widget | Drag it |
-| List personas | `/persona`, then click one to switch |
-| Switch persona | `/persona <key>`, for example `/persona gengar` |
-| Change provider or key | `/setup` |
-| Catch up on today's Messages | "what did I miss?", "catch me up" |
-| Summarize a Messages thread (opt-in, asks the first time) | "summarize my messages with Alex" |
-| Ask about your screen | "what am I looking at?", "what's on my screen?" |
-| Look up an SEC filing | "Tesla's last 10-K", "summarize Apple's most recent 8-K" |
-| Read a document | `/ingest <path>`, for example `/ingest ~/Downloads/receipt.jpg` |
-| Stop referencing that document | `/forget` |
-| Check what would be redacted before sending | `/redact-test <text>` |
-| Talk instead of typing | hold Cmd+Shift+V, or hold the dot by the input field |
-| Turn spoken replies on (off by default) or off | `/voice on`, `/voice off` |
+Press Cmd+Shift+Space from anywhere, or click the Twin logo in the menu bar, and Twin slides in at the top right of your screen. Do it again and it slides away. Then type the way you would talk to a person. Twin works out which feature you mean, so there is no command list to learn.
 
-Twin fills in context on its own. Ask "what should I be doing?" and it may mention your next calendar event. Ask "have I been spending a lot?" and it answers from the vague summary, never with amounts.
+Here are sentences that work today.
 
-Every launch refreshes your transactions from Messages before the widget opens. To refresh by hand:
+- **Personas.** "switch to Luna", "be the spooky one" and "can you talk like a professional" each change who you are talking to. "what personas are there" shows all five so you can tap one.
+- **SEC filings.** "sec filings for Apple", "what did Tesla file recently" and "Apple's latest 10-Q" look up the company's most recent filing and summarize it. When you don't name a form, Twin uses the latest 10-K.
+- **Calendar.** "what's on my calendar today", "am I free this afternoon" and "do I have anything later" answer from today's events.
+- **Inbox.** "open my inbox", "any new emails?" and "show me emails from Jordan" open your mail inside the Twin window. Type in the box to search, and add from:name to filter by sender.
+- **Important mail.** "what's my most important mail" ranks your inbox and shows the ten messages that matter most, each with a one line reason.
+- **Missed mail.** "anything important in spam or trash" and "did I miss anything" look through Trash, Junk and archived mail for messages that never reached your inbox.
+- **Inside an email.** With an email open, "summarize this email", "what do I need to do in this email" and "key facts in this email" do the same as the Summarize, Action items and Key facts buttons.
+- **Your texts.** "what did I miss" catches you up on today's Messages. "summarize my messages with Alex" summarizes one thread after you agree to it the first time.
+- **Your screen.** "what's on my screen" takes one quick look and describes it.
+- **Documents.** "read ~/Downloads/receipt.jpg" loads a document so you can ask about it, and "forget the document" stops using it.
+- **Voice.** "read your answers out loud" turns spoken replies on and "stop talking" turns them off. Hold Cmd+Shift+V, or hold the dot by the input field, to talk instead of type.
+- **Settings.** "change my AI provider" opens setup.
+
+Twin first tries to match what you typed in plain code. If nothing matches, it asks the model for one short choice from the list of features, checks that choice, and only then falls back to an ordinary reply. When it knows what you want but something is off, like a persona that doesn't exist, it says so and shows the options to tap. Ask "what can you do" to see the list in the window.
+
+Slash commands still work as shortcuts. /persona luna, /voice on, /voice off, /setup, /ingest followed by a path, /forget and /redact-test followed by some text each do the same as the sentences above.
+
+Twin also fills in context on its own. Ask "what should I be doing?" and it may mention your next calendar event. Ask "have I been spending a lot?" and it answers from the vague summary, never with amounts.
+
+Every launch refreshes your transactions from Messages before the widget opens. To refresh by hand, run this.
 
 ```bash
 python3 run_pipeline.py
@@ -320,29 +323,29 @@ Pick Ollama in setup and Twin starts it for you (`open -a Ollama`, or `ollama se
 
 ## Personas
 
-Pick one during setup, switch live with `/persona <key>`, or start with the `PERSONA` environment variable. Commands and the variable take the **key** in the first column, not the display name. Your choice is saved and used on the next launch.
+Pick a persona during setup, then ask for a different one whenever you like, by name or by description. "switch to Shade", "be the fire one" and "talk like a professional" all work. Your choice is saved for the next launch.
 
-| Key | Name | Avatar | Personality | Background | Accent | Text |
-|---|---|---|---|---|---|---|
-| `twin` | Twin | bun | Warm, cheerful, easygoing. The default. | `#0E0D12` | `#C6FF4A` | `#F7F2E8` |
-| `gengar` | Shade | ghost | Mischievous shadow-ghost, sly and teasing. Eyes `#FF4F6E`. | `#17111F` | `#A77BFF` | `#EEE8F7` |
-| `ember` | Ember | ghost | Bright, energetic spark who hypes you up. Eyes `#FFD166`. | `#1E120D` | `#FF7A3D` | `#FFEDE4` |
-| `calm` | Luna | ghost | Gentle, patient, soothing. | `#141828` | `#A5B4FF` | `#E7EBFA` |
-| `plain` | Assistant | monogram | Neutral and professional, no quirks. | `#1E1E20` | `#8E8E93` | `#F2F2F7` |
+- **Twin** (key `twin`) is warm, cheerful and easygoing, and it's the default. Its logo is a lime green bun. Background `#0E0D12`, accent `#C6FF4A`, text `#F7F2E8`.
+- **Shade** (key `gengar`) is a sly, teasing ghost with red eyes `#FF4F6E`. Background `#17111F`, accent `#A77BFF`, text `#EEE8F7`.
+- **Ember** (key `ember`) is an upbeat flame who hypes you up, with a yellow core `#FFD166`. Background `#1E120D`, accent `#FF7A3D`, text `#FFEDE4`.
+- **Luna** (key `calm`) is a gentle, unhurried cloud. Background `#141828`, accent `#A5B4FF`, text `#E7EBFA`.
+- **Assistant** (key `plain`) gives plain answers with no personality, shown as a monogram. Background `#1E1E20`, accent `#8E8E93`, text `#F2F2F7`.
+
+To start with a particular persona, set the `PERSONA` environment variable to its key.
 
 ```bash
 PERSONA=calm python3 buddy.py
 ```
 
-Only personas with `"resizable": True` (currently Luna) can be resized, by dragging the grip in the bottom-right corner, between 360x350 and 640x720. Luna opens larger (420x460) and remembers the size you drag it to until you quit. Every other persona keeps the compact 360x350 widget and shows no grip.
+Every persona uses the same 360x350 window. It grows taller as a conversation gets longer, up to 720 points, and then scrolls. Switching persona repaints the whole window from the new palette, including the background, border, input box, message bubbles and the menu logos.
 
-The Dock icon follows the active persona and changes when you switch with `/persona`. The icons are PNGs in `assets/icon/personas/`, one per persona key. `python3 assets/icon/make_icon.py` regenerates them from each persona's palette, along with `Twin.icns`.
+The logo shapes live in `persona_shapes.py`, and both the window and the icon generator draw from it. The Dock icon follows the active persona. `python3 assets/icon/make_icon.py` regenerates the persona icons in `assets/icon/personas/`, the small logos used in menus, the menu bar template and `Twin.icns`.
 
-An unknown key prints a warning and is ignored. Every other widget color (border, bubble, input field, muted text, avatar) comes from these three palette values through `theme_for()` in `buddy.py`.
+An unknown key prints a warning and is ignored. Every other window color comes from the three palette values through `theme_for()` in `buddy.py`.
 
 Every message Twin shows, including errors and refusals, is in the current persona's voice. When the provider can't be reached, each persona has its own written lines for that.
 
-To add your own persona, add an entry to the `PERSONAS` dict with `name`, `tagline`, `avatar` (`bun`, `ghost`, or `monogram`), `resizable`, optional `size` (width, height), `system_prompt`, `palette`, `greeting` (may use `{name}`), `idle`, `busy`, `done`, `frame`, and `offline`.
+To add your own persona, add an entry to the `PERSONAS` dict with `name`, `tagline`, `avatar` (`bun`, `ghost`, `flame`, `cloud` or `monogram`), `resizable`, `system_prompt`, `palette`, `greeting` (may use `{name}`), `idle`, `busy`, `done`, `frame` and `offline`.
 
 ## Configuration
 
@@ -400,6 +403,7 @@ Each chat message makes one request to the provider you picked, containing:
 - when you look up a filing, an excerpt from the filing itself, up to 16,000 characters, unredacted
 - when a document is active, an excerpt of what `/ingest` extracted, up to 20,000 characters, redacted first
 - when you ask for a Messages conversation summary and have turned that on, the full text of the one thread you named
+- when you use the mail features, the sender, subject and stored preview of each ranked message, or the text of the one email you asked about
 
 Message summaries are off until you turn them on: the first time you ask for one, Twin explains what it's about to read and waits for a yes before it reads anything. Once on, each summary request reads only the single named thread fresh from Messages and sends it to your provider to write the summary; none of that conversation text is written to `twin.duckdb`, `config.json`, or anywhere else on disk.
 
@@ -410,6 +414,14 @@ Outside of a filing excerpt or a document excerpt, no request includes amounts, 
 `buddy.py` treats a filing excerpt and a document excerpt differently once `build_request()` adds them to the system prompt. A filing excerpt is a public company disclosure filed with the SEC, so `buddy.py` marks it for `FILING_LINE_RE` and `scrub_system()` passes it through unchanged. A document excerpt is your own data, so `buddy.py` marks it for `DOCUMENT_LINE_RE` instead, and `scrub_system()` runs `redact.py`'s categories on it in full: email addresses, phone numbers, government-ID-shaped numbers, credit card numbers, and street addresses each come back as a label like `[email]` or `[card]`. `scrub_system()` skips the currency, account number, and generic number patterns for a document excerpt specifically, the same patterns that turn a transaction amount into `[amount]` elsewhere in the request, so a receipt's total or a document's date reaches your provider as a real value rather than a placeholder.
 
 Two other requests go to the provider: the small test request that checks your key during setup, and short requests that rephrase Twin's status messages in the persona's voice. Neither contains your data.
+
+### Mail
+
+Twin reads mail straight from Apple Mail's local store in `~/Library/Mail`, so Mail doesn't need to be open. That needs Full Disk Access, the same permission Twin already uses for Messages, and the window explains how to grant it if it's missing. Twin copies Mail's index database to a private temporary folder, loads it into memory and deletes the copy straight away. It never changes, moves or deletes anything in the mail store, and it never writes mail content to disk.
+
+Listing, searching, ranking and the possibly missed view all run in plain code on your Mac. The short reason next to each important or missed message comes from one small request per message containing its sender, subject and the preview Mail already stores. Summarize, Action items and Key facts send the text of that one email, between clear start and end lines so the model treats it as data. All of these go only to the model provider you picked, which with Ollama means they stay on your Mac. Nothing else about your mail leaves the machine.
+
+Sending mail is written but isn't connected to any button yet. It goes through Mail's own scripting so it uses the accounts already set up in Mail, starting Mail in the background without bringing it forward.
 
 ### What SEC EDGAR requests contain
 
@@ -422,7 +434,7 @@ Looking up a filing sends requests to SEC's own servers at sec.gov and data.sec.
 1. **Allowlisted vocabulary.** Each line of the transaction summary must exactly match a fixed list of phrases (an activity like "spent money on groceries" plus a time phrase like "earlier this week"). Any line that doesn't match is dropped.
 2. **Targeted PII detection.** `redact.py` runs on every message and on every system prompt line that isn't a filing excerpt, ahead of the pattern matching in the next layer. It matches email addresses, phone numbers, government-ID-shaped numbers (US Social Security numbers, Indian Aadhaar numbers), credit card numbers checked with a Luhn checksum, and street addresses, and replaces each with a label such as `[email]` or `[card]`.
 3. **Scrubbing.** Before sending, the system prompt and every message are scrubbed. Sentences that look like bank SMS are replaced with `[removed: SMS text]`. Currency amounts, account numbers, email or UPI handles, long IDs, and numbers are replaced with `[amount]`, `[account]`, `[id]`, and `[number]`. Calendar titles are cut to 80 characters and scrubbed too. A document excerpt skips only the currency, account number, and number patterns in this layer; the PII detection in the layer above still runs on it.
-4. **Field allowlist.** Only the system prompt, the messages, and a token limit are passed to the provider client. Anything else is dropped.
+4. **Field allowlist.** Only the system prompt, the messages, a token limit, and an optional low temperature for the mail tools are passed to the provider client. Anything else is dropped.
 5. **Local screen summary.** The screen sentence is built on your Mac from the app name and a guess at the kind of content. The recognized text never leaves `screen_reader.py`.
 
 To see exactly what leaves your machine, run:
@@ -613,6 +625,7 @@ It covers the pitch, the "why local" explanation, an animated features grid, per
 - Twin only looks at the five most recent transactions when chatting.
 - Each chat message is answered on its own. Twin doesn't remember earlier turns of the conversation.
 - Answers about your screen are vague on purpose, since only a one-sentence summary is sent.
+- The mail features only see accounts that are set up in Apple Mail on this Mac and have finished downloading.
 - Twin keeps one ingested document active at a time. Loading a new one with `/ingest` replaces the active document; older ones stay in `~/.twin/twin.duckdb` but are no longer part of the conversation until re-ingested.
 - Filing lookup only searches EDGAR's "recent" filings window, roughly the last year of a company's activity. A form type filed further back comes back as not found even if it exists.
 - Donut is fine-tuned on receipts. Extraction quality on other kinds of document photos is weaker.

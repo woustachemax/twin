@@ -32,6 +32,8 @@ FONT_FILES = sorted(
 )
 
 PERSONA_ICON_DIR = os.path.join(BASE_DIR, "assets", "icon", "personas")
+MENUBAR_ICON = os.path.join(BASE_DIR, "assets", "icon", "menubar-template.png")
+MENUBAR_ICON_2X = os.path.join(BASE_DIR, "assets", "icon", "menubar-template@2x.png")
 PERSONA_ICON_FILES = sorted(
     os.path.join(PERSONA_ICON_DIR, name) for name in os.listdir(PERSONA_ICON_DIR) if name.endswith(".png")
 )
@@ -81,6 +83,10 @@ OPTIONS = {
         "db",
         "run_pipeline",
         "llm_providers",
+        "persona_shapes",
+        "apple_mail",
+        "intent_router",
+        "mail_rank",
         "sqlite3",
         "tkinter",
         "tkinter.font",
@@ -135,7 +141,7 @@ OPTIONS = {
 setup(
     app=APP,
     name="Twin",
-    data_files=[("lib", TCL_TK_FILES), ("fonts", FONT_FILES), ("persona_icons", PERSONA_ICON_FILES)],
+    data_files=[("lib", TCL_TK_FILES), ("fonts", FONT_FILES), ("persona_icons", PERSONA_ICON_FILES + [MENUBAR_ICON, MENUBAR_ICON_2X])],
     options={"py2app": OPTIONS},
     setup_requires=["py2app"],
 )

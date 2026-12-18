@@ -8,9 +8,16 @@ import tempfile
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", ".."))
+
+import persona_shapes
+
 ICNS_PATH = os.path.join(HERE, "Twin.icns")
 PREVIEW_PATH = os.path.join(HERE, "Twin-1024.png")
 PERSONA_DIR = os.path.join(HERE, "personas")
+MENUBAR_PATH = os.path.join(HERE, "menubar-template.png")
+MENUBAR_PATH_2X = os.path.join(HERE, "menubar-template@2x.png")
+MENUBAR_POINTS = 21
 FONT_PATH = os.path.join(HERE, "..", "fonts", "BricolageGrotesque-ExtraBold.ttf")
 
 TILE = (20, 18, 27)
@@ -24,14 +31,14 @@ GROUND = (12, 11, 16)
 PERSONA_ICONS = {
     "gengar": {"background": "#17111F", "accent": "#A77BFF", "text": "#EEE8F7", "eyes": "#FF4F6E", "avatar": "ghost",
                "expression": "sly"},
-    "ember": {"background": "#1E120D", "accent": "#FF7A3D", "text": "#FFEDE4", "eyes": "#FFD166", "avatar": "ghost",
-              "expression": "excited"},
-    "calm": {"background": "#141828", "accent": "#A5B4FF", "text": "#E7EBFA", "eyes": "#141828", "avatar": "ghost"},
+    "ember": {"background": "#1E120D", "accent": "#FF7A3D", "text": "#FFEDE4", "eyes": "#FFD166", "avatar": "flame"},
+    "calm": {"background": "#141828", "accent": "#A5B4FF", "text": "#E7EBFA", "eyes": "#141828", "avatar": "cloud"},
     "plain": {"background": "#1E1E20", "accent": "#8E8E93", "text": "#F2F2F7", "eyes": "#1E1E20", "avatar": "monogram",
               "letter": "A"},
 }
 
 PERSONA_ICON_PIXELS = 512
+MARK_PIXELS = 24
 SUPERSAMPLE = 4
 ICONSET = [
     ("icon_16x16.png", 16), ("icon_16x16@2x.png", 32),
@@ -65,15 +72,16 @@ def fill(image, mask, color):
     image.paste(Image.new("RGBA", image.size, color + (255,)), (0, 0), mask)
 
 
-def render(pixels):
+def render(pixels, tile=True):
     size = pixels * SUPERSAMPLE
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     detail = "full" if pixels >= 64 else ("medium" if pixels >= 48 else "tiny")
 
     margin = size * (100 / 1024) if pixels >= 64 else size * (60 / 1024)
-    draw.polygon(squircle(size, margin), fill=TILE_EDGE + (255,))
-    draw.polygon(squircle(size, margin + size * 0.006), fill=TILE + (255,))
+    if tile:
+        draw.polygon(squircle(size, margin), fill=TILE_EDGE + (255,))
+        draw.polygon(squircle(size, margin + size * 0.006), fill=TILE + (255,))
 
     scale = {"full": 0.56, "medium": 0.64, "tiny": 0.74}[detail]
     body_w = size * scale
@@ -82,7 +90,7 @@ def render(pixels):
     left, top = cx - body_w / 2, cy - body_h / 2
     body_box = (left, top, left + body_w, top + body_h)
 
-    if detail != "tiny":
+    if detail != "tiny" and tile:
         ground_w = body_w * 0.78
         ground_box = (cx - ground_w / 2, top + body_h * 0.93, cx + ground_w / 2, top + body_h * 1.05)
         fill(image, ellipse_mask(size, ground_box), GROUND)
@@ -222,15 +230,16 @@ def ghost_polygon(left, top, width, height, waves=3, steps=24):
     return points
 
 
-def render_persona(pixels, spec):
+def render_persona(pixels, spec, with_tile=True):
     size = pixels * SUPERSAMPLE
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     margin = size * (100 / 1024) if pixels >= 64 else size * (60 / 1024)
     tile = rgb(spec["background"])
     accent = rgb(spec["accent"])
-    draw.polygon(squircle(size, margin), fill=blend(spec["background"], spec["accent"], 0.25) + (255,))
-    draw.polygon(squircle(size, margin + size * 0.006), fill=tile + (255,))
+    if with_tile:
+        draw.polygon(squircle(size, margin), fill=blend(spec["background"], spec["accent"], 0.25) + (255,))
+        draw.polygon(squircle(size, margin + size * 0.006), fill=tile + (255,))
 
     cx, cy = size / 2, size / 2
     if spec["avatar"] == "ghost":
@@ -239,8 +248,9 @@ def render_persona(pixels, spec):
         left, top = cx - width / 2, cy - height / 2 - size * 0.01
         shade = blend(spec["accent"], "#000000", 0.22)
         shadow_w = width * 0.8
-        draw.ellipse((cx - shadow_w / 2, top + height * 1.02, cx + shadow_w / 2, top + height * 1.1),
-                     fill=blend(spec["background"], "#000000", 0.4) + (255,))
+        if with_tile:
+            draw.ellipse((cx - shadow_w / 2, top + height * 1.02, cx + shadow_w / 2, top + height * 1.1),
+                         fill=blend(spec["background"], "#000000", 0.4) + (255,))
         draw.polygon(ghost_polygon(left, top, width, height), fill=shade + (255,))
         body = Image.new("L", (size, size), 0)
         ImageDraw.Draw(body).polygon(ghost_polygon(left - width * 0.03, top - height * 0.03, width, height), fill=255)
@@ -249,6 +259,33 @@ def render_persona(pixels, spec):
         fill(image, ImageChops.multiply(body, clip), accent)
         eye = rgb(spec["eyes"]) + (255,)
         draw_face(image, draw, left, top, width, height, eye, pixels, spec.get("expression"))
+    elif spec["avatar"] in ("flame", "cloud"):
+        unit = size * 0.5 / 34
+
+        def place(points):
+            return [(cx + x * unit, cy + y * unit) for x, y in persona_shapes.smooth(list(points))]
+
+        edge = blend(spec["accent"], spec["background"], 0.45) + (255,)
+        stroke = max(1, round(unit * 1.2))
+        shadow_w = size * 0.4
+        if with_tile:
+            draw.ellipse((cx - shadow_w / 2, cy + 19 * unit, cx + shadow_w / 2, cy + 23 * unit),
+                         fill=blend(spec["background"], "#000000", 0.4) + (255,))
+        if spec["avatar"] == "flame":
+            draw.polygon(place(persona_shapes.FLAME_OUTER), fill=accent + (255,), outline=edge, width=stroke)
+            draw.polygon(place(persona_shapes.FLAME_CORE), fill=rgb(spec["eyes"]) + (255,))
+        else:
+            draw.polygon(place(persona_shapes.CLOUD), fill=blend(spec["accent"], spec["background"], 0.2) + (255,),
+                         outline=edge, width=stroke)
+        face = tile + (255,)
+        ex, ey = persona_shapes.FACE_EYES[spec["avatar"]]
+        for x in (ex, -ex):
+            draw.rounded_rectangle((cx + (x - 1.8) * unit, cy + (ey - 3) * unit, cx + (x + 1.8) * unit,
+                                    cy + (ey + 3) * unit), radius=1.8 * unit, fill=face)
+        if pixels >= 48:
+            my = cy + (ey + 4) * unit
+            draw.arc((cx - 3.5 * unit, my - 3 * unit, cx + 3.5 * unit, my + 3 * unit), start=20, end=160,
+                     fill=face, width=max(1, round(unit * 1.6)))
     else:
         diameter = size * 0.5
         draw.ellipse((cx - diameter / 2, cy - diameter / 2, cx + diameter / 2, cy + diameter / 2),
@@ -266,6 +303,39 @@ def write_persona_icons():
     for key, spec in PERSONA_ICONS.items():
         render_persona(PERSONA_ICON_PIXELS, spec).save(os.path.join(PERSONA_DIR, f"{key}.png"))
     return sorted(os.listdir(PERSONA_DIR))
+
+
+def logo_mark(image, pixels=MARK_PIXELS):
+    image = image.crop(image.getbbox())
+    side = max(image.size)
+    square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    square.paste(image, ((side - image.width) // 2, (side - image.height) // 2), image)
+    return square.resize((pixels, pixels), Image.LANCZOS)
+
+
+def write_persona_marks():
+    logo_mark(render(256, tile=False)).save(os.path.join(PERSONA_DIR, "twin-mark.png"))
+    for key, spec in PERSONA_ICONS.items():
+        logo_mark(render_persona(256, spec, with_tile=False)).save(os.path.join(PERSONA_DIR, f"{key}-mark.png"))
+    return sorted(name for name in os.listdir(PERSONA_DIR) if name.endswith("-mark.png"))
+
+
+def write_menubar_template():
+    red, green, blue = Image.open(PREVIEW_PATH).convert("RGB").split()
+    shape = ImageChops.multiply(
+        green.point(lambda value: 255 if value > 140 else 0), blue.point(lambda value: 255 if value < 200 else 0),
+    )
+    shape = shape.crop(shape.getbbox())
+    written = []
+    for path, scale in ((MENUBAR_PATH, 1), (MENUBAR_PATH_2X, 2)):
+        height = MENUBAR_POINTS * scale
+        width = round(shape.width * height / shape.height)
+        alpha = shape.resize((width, height), Image.LANCZOS)
+        template = Image.new("RGBA", alpha.size, (0, 0, 0, 0))
+        template.putalpha(alpha)
+        template.save(path)
+        written.append(path)
+    return written
 
 
 def main():
@@ -286,6 +356,8 @@ def main():
         shutil.rmtree(workdir, ignore_errors=True)
     print(f"wrote {ICNS_PATH} and {PREVIEW_PATH}")
     print("wrote persona icons:", ", ".join(write_persona_icons()))
+    print("wrote persona marks:", ", ".join(write_persona_marks()))
+    print("wrote menu bar template:", write_menubar_template())
 
 
 if __name__ == "__main__":
