@@ -513,6 +513,7 @@ h2 {
 .f-hotkey { grid-column: span 4; }
 .f-weird, .f-source { grid-column: span 2; }
 .f-screen, .f-providers { grid-column: span 2; }
+.f-mail { grid-column: span 6; }
 
 .art {
   height: 160px;
@@ -591,6 +592,23 @@ h2 {
 .pv-key { animation: keyjiggle 2s ease-in-out infinite; }
 .f-providers:hover .pv-chip rect, .f-providers:hover .pv-chip text, .f-providers:hover .tw-hop { animation-duration: 2s; }
 .f-providers:hover .pv-line { animation-duration: 2s, 0.5s; }
+.ml-card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.ml-text { fill: var(--text); }
+.ml-text.dim { fill: var(--muted); }
+.ml-sub { fill: #4a4658; }
+.ml-row { animation: mlrow 5s cubic-bezier(.2, 1.4, .4, 1) infinite both; }
+.ml-row.r2 { animation-delay: 0.18s; }
+.ml-row.r3 { animation-delay: 0.36s; }
+.ml-hot { stroke: var(--lime); fill: #242a19; animation: mlhot 5s ease-in-out infinite; }
+.ml-dot { fill: var(--lime); animation: mldot 5s ease-in-out infinite; }
+.ml-ring { fill: none; stroke: var(--lime); stroke-width: 2; animation: mlring 5s ease-out infinite; }
+.ml-tray { fill: #16151c; stroke: var(--sky); stroke-width: 2; stroke-linejoin: round; }
+.ml-tray-back { stroke: color-mix(in srgb, var(--sky) 45%, transparent); stroke-width: 2; stroke-linecap: round; }
+.ml-tray-lid { stroke: color-mix(in srgb, var(--sky) 30%, transparent); stroke-width: 1.5; stroke-linecap: round; }
+.ml-lift { animation: mllift 5s cubic-bezier(.2, 1.4, .4, 1) infinite; }
+.ml-found { stroke: var(--sky); animation: mlfound 5s ease-in-out infinite; }
+.ml-flag { fill: var(--sky); animation: mlflag 5s ease-in-out infinite; }
+.f-mail:hover .ml-row, .f-mail:hover .ml-hot, .f-mail:hover .ml-dot, .f-mail:hover .ml-ring, .f-mail:hover .ml-lift, .f-mail:hover .ml-found, .f-mail:hover .ml-flag { animation-duration: 2.5s; }
 .brk { font-family: var(--mono); font-size: 22px; font-weight: 600; fill: var(--muted); animation: brk 2s ease-in-out infinite; }
 
 @keyframes press { 0% { transform: translateY(0); } 3% { transform: translateY(7px); } 9%, 100% { transform: translateY(0); } }
@@ -643,6 +661,13 @@ h2 {
 @keyframes chiplit { 0%, 22% { fill: #2a3a12; stroke: #c6ff4a; } 30%, 100% { fill: #1c1a25; stroke: #2c2938; } }
 @keyframes chiptext { 0%, 22% { fill: #c6ff4a; } 30%, 100% { fill: #a39db3; } }
 @keyframes linelit { 0%, 22% { stroke-opacity: 0.7; } 30%, 100% { stroke-opacity: 0.08; } }
+@keyframes mlrow { 0% { transform: translateX(-26px); opacity: 0; } 12%, 86% { transform: translateX(0); opacity: 1; } 96%, 100% { transform: translateX(0); opacity: 0; } }
+@keyframes mlhot { 0%, 24% { stroke: #2c2938; fill: #1c1a25; } 32%, 86% { stroke: #c6ff4a; fill: #242a19; } 96%, 100% { stroke: #2c2938; fill: #1c1a25; } }
+@keyframes mldot { 0%, 24% { transform: scale(0); opacity: 0; } 32% { transform: scale(1.3); opacity: 1; } 40%, 86% { transform: scale(1); opacity: 1; } 96%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes mlring { 0%, 30% { transform: scale(0.6); opacity: 0; } 34% { opacity: 0.9; } 52% { transform: scale(1.7); opacity: 0; } 56% { transform: scale(0.6); opacity: 0; } 60% { opacity: 0.7; } 76%, 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes mllift { 0%, 40% { transform: translateY(40px); opacity: 0; } 46% { opacity: 0.45; } 58%, 86% { transform: translateY(0); opacity: 1; } 96%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes mlfound { 0%, 58% { stroke: #2c2938; } 66%, 86% { stroke: #7ad7ff; } 96%, 100% { stroke: #2c2938; } }
+@keyframes mlflag { 0%, 60% { transform: scale(0); } 68% { transform: scale(1.4); } 74%, 86% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
 @keyframes keyjiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 @keyframes brk { 0%, 100% { letter-spacing: 0; } 50% { letter-spacing: 4px; } }
 
@@ -1107,7 +1132,7 @@ h2 {
       <a href="#day">a day with twin</a>
       <a href="#features">more stuff</a>
       <a href="#personas">personas</a>
-      <a href="/docs">docs</a>
+      <a href="docs/index.html">docs</a>
       <a href="#get">download</a>
       <a class="gh-btn" href="https://github.com/woustachemax/twin">★ github</a>
     </div>
@@ -1247,7 +1272,7 @@ h2 {
   <div class="wrap">
     <p class="eyebrow">and a few smaller things</p>
     <h2>small buddy. surprisingly handy.</h2>
-    <p class="lede">That's the daily stuff. No dashboard, no onboarding flow, no 14-step tour, just a little bubble on your screen with a few more tricks up its sleeve.</p>
+    <p class="lede">You don't learn commands. Ask in your own words, like "what's on my calendar today", "what did Tesla file recently" or "switch to Luna", and Twin finds the right feature. Slash commands still work as shortcuts if you like them.</p>
 
     <div class="features">
       <div class="feature f-hotkey" style="--accent: var(--lime)">
@@ -1283,7 +1308,7 @@ h2 {
           </svg>
         </div>
         <h3>one hotkey away</h3>
-        <p>Hit <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>space</kbd> from anywhere and Twin pops up in a floating bubble. Hit it again and it goes away. No app to switch to.</p>
+        <p>Hit <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>space</kbd> from anywhere, or click the Twin logo in the menu bar, and Twin slides in at the top right of your screen. Do it again and it slides away. There's no app to switch to.</p>
       </div>
 
       <div class="feature f-weird" data-gaze="5" style="--accent: var(--pink)">
@@ -1316,7 +1341,7 @@ h2 {
           </svg>
         </div>
         <h3>a little bit weird</h3>
-        <p>Twin itself is warm and easygoing. Want more flavor? Swap in a sly shadow-ghost, a hype-machine spark, or a sleepy moon ghost with one click. None of them write you five-paragraph essays with headers.</p>
+        <p>Twin itself is warm and easygoing. For more flavor, say "be Shade" for a sly ghost, "switch to Ember" for an upbeat flame, or "switch to Luna" for a calm cloud. None of them write you five paragraph essays with headers.</p>
       </div>
 
       <div class="feature f-source" style="--accent: var(--sun)">
@@ -1404,6 +1429,40 @@ h2 {
         <h3>bring your own AI</h3>
         <p>Ollama first: pick it and chat runs fully on your Mac, no key needed. Prefer the cloud? Claude, GPT, Gemini or Grok all work too, your key lives in the macOS Keychain, not in some file.</p>
       </div>
+      <div class="feature f-mail" style="--accent: var(--sky)">
+        <div class="art">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g class="ml-row r1">
+              <rect class="ml-card ml-hot" x="34" y="20" width="200" height="32" rx="9"/>
+              <rect class="ml-text" x="62" y="29" width="92" height="5" rx="2.5"/>
+              <rect class="ml-sub" x="62" y="39" width="140" height="4" rx="2"/>
+            </g>
+            <circle class="ml-ring" cx="48" cy="36" r="8"/>
+            <circle class="ml-dot" cx="48" cy="36" r="4.5"/>
+            <g class="ml-row r2">
+              <rect class="ml-card" x="34" y="60" width="200" height="30" rx="9"/>
+              <rect class="ml-text dim" x="50" y="69" width="80" height="5" rx="2.5"/>
+              <rect class="ml-sub" x="50" y="79" width="128" height="4" rx="2"/>
+            </g>
+            <g class="ml-row r3">
+              <rect class="ml-card" x="34" y="98" width="200" height="30" rx="9"/>
+              <rect class="ml-text dim" x="50" y="107" width="70" height="5" rx="2.5"/>
+              <rect class="ml-sub" x="50" y="117" width="116" height="4" rx="2"/>
+            </g>
+            <path class="ml-tray-back" d="M276 96 H372"/>
+            <g class="ml-lift">
+              <rect class="ml-card ml-found" x="286" y="58" width="76" height="26" rx="7"/>
+              <rect class="ml-text dim" x="296" y="66" width="36" height="4" rx="2"/>
+              <rect class="ml-sub" x="296" y="75" width="52" height="3.5" rx="1.75"/>
+              <circle class="ml-flag" cx="352" cy="68" r="3.5"/>
+            </g>
+            <path class="ml-tray" d="M270 96 H378 L370 134 H278 Z"/>
+            <path class="ml-tray-lid" d="M282 108 H366"/>
+          </svg>
+        </div>
+        <h3>reads your mail where it already lives</h3>
+        <p>Ask "what's my most important mail" and Twin ranks your inbox and gives each of the top ten a one line reason. Ask "anything important in spam or trash" to see what got buried in Trash, Junk or your archive. "open my inbox", "show me emails from Jordan" and "summarize this email" work too. Twin reads Apple Mail's own files on your Mac, so Mail doesn't need to be open, and nothing about your mail leaves your Mac except through the AI provider you picked.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1460,7 +1519,7 @@ h2 {
         <p class="p-desc">The one you get out of the box. Warm, cheerful, easygoing, like a good friend who's happy to help. Light and kind, no big act.</p>
         <div class="p-foot">
           <div class="swatches"><span class="swatch" style="background: #0E0D12" data-hex="background #0E0D12" title="background #0E0D12"></span><span class="swatch" style="background: #C6FF4A" data-hex="accent #C6FF4A" title="accent #C6FF4A"></span><span class="swatch" style="background: #F7F2E8" data-hex="text #F7F2E8" title="text #F7F2E8"></span></div>
-          <code class="p-cmd">/persona twin</code>
+          <code class="p-cmd">"switch to Twin"</code>
         </div>
       </div>
       <div class="persona p-shade" data-gaze="1.8" style="--p-panel: #17111F; --p-edge: #3b2c57; --p-accent: #A77BFF; --p-ink: #EEE8F7; --p-muted: #9c96a5; --p-bubble: #281e3a; --p-bubble-edge: #372850; --p-field: #100c16">
@@ -1470,18 +1529,14 @@ h2 {
               <ellipse class="sh-wisp w2" cx="150" cy="70" rx="16" ry="4" fill="#A77BFF"/>
               <ellipse class="sh-wisp w3" cx="58" cy="38" rx="12" ry="3" fill="#A77BFF"/>
               <ellipse class="sh-shadow" cx="100" cy="116" rx="26" ry="4" fill="#000"/>
-              <g transform="translate(100 66) scale(1.6)">
+              <g transform="translate(100 64) scale(2)">
                 <g class="sh-ghost">
-                  <path d="M-18 16 V-6 A18 18 0 0 1 18 -6 V16 L12 11 L6 16 L0 11 L-6 16 L-12 11 Z" fill="#8a66d2" stroke="#664b9a" stroke-width="1.5" stroke-linejoin="round"/>
-                  <g class="eyes">
-                    <ellipse cx="-7" cy="-4" rx="4" ry="5" fill="#FF4F6E"/>
-                    <ellipse cx="7" cy="-4" rx="4" ry="5" fill="#FF4F6E"/>
-                    <g class="gaze"><g class="look look-sm">
-                      <circle cx="-7" cy="-3.5" r="1.8" fill="#17111F"/>
-                      <circle cx="7" cy="-3.5" r="1.8" fill="#17111F"/>
-                    </g></g>
-                  </g>
-                  <path class="sh-grin" d="M-10 5 Q0 14 10 5 Q0 9 -10 5 Z" fill="#EEE8F7"/>
+                  <path d="M-14.00 1.31 L-14.00 0.69 L-13.99 0.07 L-13.96 -0.54 L-13.93 -1.14 L-13.88 -1.73 L-13.82 -2.32 L-13.75 -2.90 L-13.67 -3.47 L-13.58 -4.03 L-13.47 -4.59 L-13.36 -5.13 L-13.23 -5.67 L-13.09 -6.20 L-12.93 -6.73 L-12.77 -7.24 L-12.59 -7.75 L-12.41 -8.25 L-12.21 -8.73 L-12.00 -9.20 L-11.77 -9.66 L-11.54 -10.09 L-11.29 -10.52 L-11.04 -10.92 L-10.77 -11.31 L-10.48 -11.69 L-10.19 -12.05 L-9.89 -12.39 L-9.57 -12.72 L-9.24 -13.03 L-8.90 -13.33 L-8.55 -13.61 L-8.19 -13.88 L-7.81 -14.12 L-7.44 -14.36 L-7.07 -14.59 L-6.71 -14.80 L-6.35 -15.01 L-6.00 -15.20 L-5.64 -15.38 L-5.30 -15.55 L-4.95 -15.70 L-4.61 -15.85 L-4.28 -15.98 L-3.95 -16.10 L-3.62 -16.21 L-3.29 -16.31 L-2.97 -16.39 L-2.66 -16.47 L-2.34 -16.53 L-2.03 -16.59 L-1.72 -16.63 L-1.41 -16.67 L-1.09 -16.70 L-0.78 -16.73 L-0.47 -16.74 L-0.16 -16.75 L0.16 -16.75 L0.47 -16.74 L0.78 -16.73 L1.09 -16.70 L1.41 -16.67 L1.72 -16.63 L2.03 -16.59 L2.34 -16.53 L2.66 -16.47 L2.97 -16.39 L3.29 -16.31 L3.62 -16.21 L3.95 -16.10 L4.28 -15.98 L4.61 -15.85 L4.95 -15.70 L5.30 -15.55 L5.64 -15.38 L6.00 -15.20 L6.35 -15.01 L6.71 -14.80 L7.07 -14.59 L7.44 -14.36 L7.81 -14.12 L8.19 -13.88 L8.55 -13.61 L8.90 -13.33 L9.24 -13.03 L9.57 -12.72 L9.89 -12.39 L10.19 -12.05 L10.48 -11.69 L10.77 -11.31 L11.04 -10.92 L11.29 -10.52 L11.54 -10.09 L11.77 -9.66 L12.00 -9.20 L12.21 -8.73 L12.41 -8.25 L12.59 -7.75 L12.77 -7.24 L12.93 -6.73 L13.09 -6.20 L13.23 -5.67 L13.36 -5.13 L13.47 -4.59 L13.58 -4.03 L13.67 -3.47 L13.75 -2.90 L13.82 -2.32 L13.88 -1.73 L13.93 -1.14 L13.96 -0.54 L13.99 0.07 L14.00 0.69 L14.00 1.31 L14.00 1.93 L14.00 2.53 L14.00 3.12 L14.00 3.70 L14.00 4.26 L14.00 4.82 L14.00 5.36 L14.00 5.89 L14.00 6.41 L14.00 6.92 L14.00 7.41 L14.00 7.90 L14.00 8.37 L14.00 8.83 L14.00 9.28 L14.00 9.72 L13.98 10.11 L13.95 10.46 L13.91 10.77 L13.84 11.04 L13.77 11.26 L13.67 11.44 L13.56 11.58 L13.44 11.67 L13.30 11.72 L13.14 11.73 L12.97 11.70 L12.78 11.62 L12.58 11.50 L12.36 11.33 L12.12 11.12 L11.88 10.88 L11.63 10.66 L11.39 10.48 L11.15 10.34 L10.91 10.23 L10.68 10.15 L10.46 10.11 L10.23 10.11 L10.02 10.14 L9.80 10.21 L9.59 10.31 L9.38 10.45 L9.18 10.62 L8.98 10.82 L8.79 11.07 L8.59 11.34 L8.41 11.66 L8.22 11.93 L8.03 12.16 L7.83 12.36 L7.64 12.52 L7.44 12.63 L7.24 12.71 L7.04 12.75 L6.84 12.75 L6.63 12.71 L6.42 12.63 L6.21 12.52 L6.00 12.36 L5.79 12.16 L5.58 11.93 L5.36 11.66 L5.14 11.34 L4.92 11.07 L4.70 10.84 L4.48 10.64 L4.27 10.48 L4.05 10.37 L3.83 10.29 L3.61 10.25 L3.39 10.25 L3.17 10.29 L2.95 10.37 L2.73 10.48 L2.52 10.64 L2.30 10.84 L2.08 11.07 L1.86 11.34 L1.64 11.66 L1.42 11.93 L1.20 12.16 L0.98 12.36 L0.77 12.52 L0.55 12.63 L0.33 12.71 L0.11 12.75 L-0.11 12.75 L-0.33 12.71 L-0.55 12.63 L-0.77 12.52 L-0.98 12.36 L-1.20 12.16 L-1.42 11.93 L-1.64 11.66 L-1.86 11.34 L-2.08 11.07 L-2.30 10.84 L-2.52 10.64 L-2.73 10.48 L-2.95 10.37 L-3.17 10.29 L-3.39 10.25 L-3.61 10.25 L-3.83 10.29 L-4.05 10.37 L-4.27 10.48 L-4.48 10.64 L-4.70 10.84 L-4.92 11.07 L-5.14 11.34 L-5.36 11.66 L-5.58 11.93 L-5.79 12.16 L-6.00 12.36 L-6.21 12.52 L-6.42 12.63 L-6.63 12.71 L-6.84 12.75 L-7.04 12.75 L-7.24 12.71 L-7.44 12.63 L-7.64 12.52 L-7.83 12.36 L-8.03 12.16 L-8.22 11.93 L-8.41 11.66 L-8.59 11.34 L-8.79 11.07 L-8.98 10.82 L-9.18 10.62 L-9.38 10.45 L-9.59 10.31 L-9.80 10.21 L-10.02 10.14 L-10.23 10.11 L-10.46 10.11 L-10.68 10.15 L-10.91 10.23 L-11.15 10.34 L-11.39 10.48 L-11.63 10.66 L-11.88 10.88 L-12.12 11.12 L-12.36 11.33 L-12.58 11.50 L-12.78 11.62 L-12.97 11.70 L-13.14 11.73 L-13.30 11.72 L-13.44 11.67 L-13.56 11.58 L-13.67 11.44 L-13.77 11.26 L-13.84 11.04 L-13.91 10.77 L-13.95 10.46 L-13.98 10.11 L-14.00 9.72 L-14.00 9.28 L-14.00 8.83 L-14.00 8.37 L-14.00 7.90 L-14.00 7.41 L-14.00 6.92 L-14.00 6.41 L-14.00 5.89 L-14.00 5.36 L-14.00 4.82 L-14.00 4.26 L-14.00 3.70 L-14.00 3.12 L-14.00 2.53 L-14.00 1.93 Z" fill="#8a66d2" stroke="#664b9a" stroke-width="1" stroke-linejoin="round"/>
+                  <g class="eyes"><g class="gaze"><g class="look look-sm">
+                    <path d="M-6.72 -5.59 L-6.28 -5.41 L-5.88 -5.22 L-5.50 -5.04 L-5.16 -4.87 L-4.84 -4.70 L-4.56 -4.53 L-4.31 -4.36 L-4.09 -4.20 L-3.91 -4.05 L-3.75 -3.89 L-3.62 -3.75 L-3.53 -3.60 L-3.47 -3.46 L-3.44 -3.32 L-3.44 -3.19 L-3.47 -3.06 L-3.53 -2.94 L-3.61 -2.82 L-3.70 -2.72 L-3.81 -2.63 L-3.94 -2.55 L-4.08 -2.49 L-4.23 -2.43 L-4.41 -2.39 L-4.59 -2.36 L-4.80 -2.34 L-5.02 -2.33 L-5.25 -2.34 L-5.50 -2.35 L-5.77 -2.38 L-6.05 -2.42 L-6.34 -2.47 L-6.66 -2.53 L-6.95 -2.61 L-7.23 -2.69 L-7.50 -2.79 L-7.75 -2.90 L-7.98 -3.02 L-8.20 -3.15 L-8.41 -3.30 L-8.59 -3.45 L-8.77 -3.62 L-8.92 -3.80 L-9.06 -3.99 L-9.19 -4.20 L-9.30 -4.41 L-9.39 -4.64 L-9.47 -4.88 L-9.53 -5.12 L-9.56 -5.35 L-9.56 -5.54 L-9.53 -5.71 L-9.47 -5.85 L-9.38 -5.96 L-9.25 -6.05 L-9.09 -6.11 L-8.91 -6.14 L-8.69 -6.14 L-8.44 -6.12 L-8.16 -6.07 L-7.84 -5.99 L-7.50 -5.89 L-7.12 -5.75 Z" fill="#FF4F6E"/>
+                    <path d="M6.72 -5.59 L6.28 -5.41 L5.88 -5.22 L5.50 -5.04 L5.16 -4.87 L4.84 -4.70 L4.56 -4.53 L4.31 -4.36 L4.09 -4.20 L3.91 -4.05 L3.75 -3.89 L3.62 -3.75 L3.53 -3.60 L3.47 -3.46 L3.44 -3.32 L3.44 -3.19 L3.47 -3.06 L3.53 -2.94 L3.61 -2.82 L3.70 -2.72 L3.81 -2.63 L3.94 -2.55 L4.08 -2.49 L4.23 -2.43 L4.41 -2.39 L4.59 -2.36 L4.80 -2.34 L5.02 -2.33 L5.25 -2.34 L5.50 -2.35 L5.77 -2.38 L6.05 -2.42 L6.34 -2.47 L6.66 -2.53 L6.95 -2.61 L7.23 -2.69 L7.50 -2.79 L7.75 -2.90 L7.98 -3.02 L8.20 -3.15 L8.41 -3.30 L8.59 -3.45 L8.77 -3.62 L8.92 -3.80 L9.06 -3.99 L9.19 -4.20 L9.30 -4.41 L9.39 -4.64 L9.47 -4.88 L9.53 -5.12 L9.56 -5.35 L9.56 -5.54 L9.53 -5.71 L9.47 -5.85 L9.38 -5.96 L9.25 -6.05 L9.09 -6.11 L8.91 -6.14 L8.69 -6.14 L8.44 -6.12 L8.16 -6.07 L7.84 -5.99 L7.50 -5.89 L7.12 -5.75 Z" fill="#FF4F6E"/>
+                  </g></g></g>
+                  <path d="M-6.58 3.71 A7 5 0 0 0 6.58 3.71" fill="none" stroke="#EEE8F7" stroke-width="2" stroke-linecap="round"/>
                 </g>
               </g>
               <text class="sh-heh" x="146" y="32" fill="#A77BFF">heh.</text>
@@ -1492,7 +1547,7 @@ h2 {
         <p class="p-desc">A mischievous shadow-ghost. Grins a lot, teases a little, still firmly on your side.</p>
         <div class="p-foot">
           <div class="swatches"><span class="swatch" style="background: #17111F" data-hex="background #17111F" title="background #17111F"></span><span class="swatch" style="background: #A77BFF" data-hex="accent #A77BFF" title="accent #A77BFF"></span><span class="swatch" style="background: #EEE8F7" data-hex="text #EEE8F7" title="text #EEE8F7"></span><span class="swatch" style="background: #FF4F6E" data-hex="eyes #FF4F6E" title="eyes #FF4F6E"></span></div>
-          <code class="p-cmd">/persona gengar</code>
+          <code class="p-cmd">"be Shade"</code>
         </div>
       </div>
       <div class="persona p-ember" style="--p-panel: #1E120D; --p-edge: #562c19; --p-accent: #FF7A3D; --p-ink: #FFEDE4; --p-muted: #aa9a92; --p-bubble: #391e13; --p-bubble-edge: #502918; --p-field: #150d09">
@@ -1500,13 +1555,13 @@ h2 {
             <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <circle class="em-spark s1" cx="70" cy="108" r="3" fill="#FF7A3D"/><circle class="em-spark s2" cx="128" cy="108" r="2.5" fill="#FFD166"/><circle class="em-spark s3" cx="84" cy="108" r="2" fill="#FFD166"/><circle class="em-spark s4" cx="116" cy="108" r="3" fill="#FF7A3D"/><circle class="em-spark s5" cx="100" cy="108" r="2.5" fill="#FFD166"/>
               <ellipse class="em-shadow" cx="100" cy="116" rx="26" ry="4" fill="#000" opacity="0.4"/>
-              <g transform="translate(100 74) scale(1.6)">
+              <g transform="translate(100 72) scale(2)">
                 <g class="em-bounce">
-                  <path class="em-flame" d="M-5 -23 Q-7 -31 0 -37 Q1 -30 5 -32 Q8 -26 4 -23 Z" fill="#FFD166"/>
-                  <path d="M-18 16 V-6 A18 18 0 0 1 18 -6 V16 L12 11 L6 16 L0 11 L-6 16 L-12 11 Z" fill="#d26533" stroke="#9a4b27" stroke-width="1.5" stroke-linejoin="round"/>
-                  <path d="M-10 -3 Q-7 -9 -4 -3" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M4 -3 Q7 -9 10 -3" fill="none" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/>
-                  <ellipse cx="0" cy="5" rx="3.2" ry="2.8" fill="#1E120D"/>
+                  <path d="M1.88 -16.72 L2.12 -16.28 L2.38 -15.86 L2.64 -15.44 L2.90 -15.04 L3.16 -14.65 L3.43 -14.27 L3.71 -13.90 L3.98 -13.55 L4.27 -13.20 L4.55 -12.87 L4.84 -12.55 L5.13 -12.24 L5.43 -11.95 L5.73 -11.66 L6.04 -11.39 L6.34 -11.12 L6.66 -10.88 L6.96 -10.61 L7.27 -10.34 L7.57 -10.05 L7.87 -9.76 L8.16 -9.45 L8.45 -9.13 L8.73 -8.80 L9.02 -8.45 L9.29 -8.10 L9.57 -7.73 L9.84 -7.35 L10.10 -6.96 L10.36 -6.56 L10.62 -6.14 L10.88 -5.72 L11.12 -5.28 L11.36 -4.84 L11.59 -4.39 L11.80 -3.95 L12.01 -3.49 L12.20 -3.04 L12.38 -2.57 L12.55 -2.11 L12.70 -1.64 L12.85 -1.17 L12.98 -0.69 L13.10 -0.21 L13.21 0.27 L13.31 0.76 L13.39 1.25 L13.47 1.75 L13.53 2.25 L13.58 2.75 L13.61 3.24 L13.62 3.73 L13.62 4.21 L13.61 4.69 L13.58 5.17 L13.53 5.64 L13.47 6.11 L13.39 6.57 L13.30 7.04 L13.19 7.49 L13.06 7.95 L12.92 8.39 L12.77 8.84 L12.59 9.28 L12.41 9.72 L12.21 10.14 L12.00 10.56 L11.77 10.96 L11.54 11.35 L11.29 11.73 L11.04 12.10 L10.77 12.45 L10.48 12.80 L10.19 13.13 L9.89 13.45 L9.57 13.76 L9.24 14.05 L8.90 14.34 L8.55 14.61 L8.19 14.88 L7.81 15.12 L7.44 15.36 L7.07 15.59 L6.71 15.80 L6.35 16.01 L6.00 16.20 L5.64 16.38 L5.30 16.55 L4.95 16.70 L4.61 16.85 L4.28 16.98 L3.95 17.10 L3.62 17.21 L3.29 17.31 L2.97 17.39 L2.66 17.47 L2.34 17.53 L2.03 17.59 L1.72 17.63 L1.41 17.67 L1.09 17.70 L0.78 17.73 L0.47 17.74 L0.16 17.75 L-0.16 17.75 L-0.47 17.74 L-0.78 17.73 L-1.09 17.70 L-1.41 17.67 L-1.72 17.63 L-2.03 17.59 L-2.34 17.53 L-2.66 17.47 L-2.97 17.39 L-3.29 17.31 L-3.62 17.21 L-3.95 17.10 L-4.28 16.98 L-4.61 16.85 L-4.95 16.70 L-5.30 16.55 L-5.64 16.38 L-6.00 16.20 L-6.35 16.01 L-6.71 15.80 L-7.07 15.59 L-7.44 15.36 L-7.81 15.12 L-8.19 14.88 L-8.55 14.61 L-8.90 14.34 L-9.24 14.05 L-9.57 13.76 L-9.89 13.45 L-10.19 13.13 L-10.48 12.80 L-10.77 12.45 L-11.04 12.10 L-11.29 11.73 L-11.54 11.35 L-11.77 10.96 L-12.00 10.56 L-12.21 10.14 L-12.41 9.72 L-12.59 9.28 L-12.77 8.84 L-12.92 8.39 L-13.06 7.95 L-13.19 7.49 L-13.30 7.04 L-13.39 6.57 L-13.47 6.11 L-13.53 5.64 L-13.58 5.17 L-13.61 4.69 L-13.62 4.21 L-13.62 3.73 L-13.61 3.24 L-13.58 2.75 L-13.53 2.25 L-13.47 1.75 L-13.39 1.25 L-13.31 0.76 L-13.21 0.27 L-13.10 -0.21 L-12.98 -0.69 L-12.85 -1.17 L-12.70 -1.64 L-12.55 -2.11 L-12.38 -2.57 L-12.20 -3.04 L-12.01 -3.49 L-11.80 -3.95 L-11.59 -4.39 L-11.36 -4.84 L-11.12 -5.28 L-10.88 -5.72 L-10.63 -6.11 L-10.39 -6.45 L-10.15 -6.75 L-9.91 -7.00 L-9.68 -7.20 L-9.46 -7.36 L-9.23 -7.47 L-9.02 -7.53 L-8.80 -7.55 L-8.59 -7.52 L-8.38 -7.44 L-8.18 -7.31 L-7.98 -7.14 L-7.79 -6.92 L-7.59 -6.66 L-7.41 -6.34 L-7.22 -6.09 L-7.04 -5.88 L-6.87 -5.73 L-6.70 -5.64 L-6.53 -5.60 L-6.36 -5.62 L-6.20 -5.69 L-6.05 -5.81 L-5.89 -5.99 L-5.75 -6.23 L-5.60 -6.52 L-5.46 -6.86 L-5.32 -7.26 L-5.19 -7.71 L-5.06 -8.22 L-4.94 -8.78 L-4.80 -9.34 L-4.66 -9.88 L-4.52 -10.42 L-4.36 -10.95 L-4.20 -11.48 L-4.02 -11.99 L-3.84 -12.50 L-3.66 -13.00 L-3.46 -13.49 L-3.26 -13.98 L-3.05 -14.45 L-2.83 -14.92 L-2.60 -15.38 L-2.37 -15.84 L-2.12 -16.28 L-1.88 -16.72 L-1.62 -17.10 L-1.38 -17.43 L-1.12 -17.70 L-0.88 -17.92 L-0.62 -18.09 L-0.38 -18.20 L-0.12 -18.25 L0.12 -18.25 L0.38 -18.20 L0.62 -18.09 L0.88 -17.92 L1.12 -17.70 L1.38 -17.43 L1.62 -17.10 Z" fill="#FF7A3D" stroke="#9a4b27" stroke-width="1" stroke-linejoin="round"/>
+                  <path class="em-flame" d="M1.88 3.34 L2.12 3.66 L2.37 3.97 L2.60 4.28 L2.83 4.59 L3.05 4.91 L3.26 5.22 L3.46 5.53 L3.66 5.84 L3.84 6.16 L4.02 6.47 L4.20 6.78 L4.36 7.09 L4.52 7.41 L4.66 7.72 L4.80 8.03 L4.94 8.34 L5.06 8.66 L5.17 8.96 L5.25 9.27 L5.32 9.57 L5.37 9.87 L5.39 10.16 L5.40 10.45 L5.39 10.73 L5.36 11.02 L5.31 11.29 L5.24 11.57 L5.15 11.84 L5.04 12.10 L4.91 12.36 L4.76 12.62 L4.59 12.88 L4.41 13.12 L4.22 13.36 L4.03 13.59 L3.84 13.80 L3.66 14.01 L3.47 14.20 L3.28 14.38 L3.09 14.55 L2.91 14.70 L2.72 14.85 L2.53 14.98 L2.34 15.10 L2.16 15.21 L1.97 15.31 L1.78 15.39 L1.59 15.47 L1.41 15.53 L1.22 15.59 L1.03 15.63 L0.84 15.67 L0.66 15.70 L0.47 15.73 L0.28 15.74 L0.09 15.75 L-0.09 15.75 L-0.28 15.74 L-0.47 15.73 L-0.66 15.70 L-0.84 15.67 L-1.03 15.63 L-1.22 15.59 L-1.41 15.53 L-1.59 15.47 L-1.78 15.39 L-1.97 15.31 L-2.16 15.21 L-2.34 15.10 L-2.53 14.98 L-2.72 14.85 L-2.91 14.70 L-3.09 14.55 L-3.28 14.38 L-3.47 14.20 L-3.66 14.01 L-3.84 13.80 L-4.03 13.59 L-4.22 13.36 L-4.41 13.12 L-4.59 12.88 L-4.76 12.62 L-4.91 12.36 L-5.04 12.10 L-5.15 11.84 L-5.24 11.57 L-5.31 11.29 L-5.36 11.02 L-5.39 10.73 L-5.40 10.45 L-5.39 10.16 L-5.37 9.87 L-5.32 9.57 L-5.25 9.27 L-5.17 8.96 L-5.06 8.66 L-4.94 8.34 L-4.80 8.03 L-4.66 7.72 L-4.52 7.41 L-4.36 7.09 L-4.20 6.78 L-4.02 6.47 L-3.84 6.16 L-3.66 5.84 L-3.46 5.53 L-3.26 5.22 L-3.05 4.91 L-2.83 4.59 L-2.60 4.28 L-2.37 3.97 L-2.12 3.66 L-1.88 3.34 L-1.62 3.07 L-1.38 2.84 L-1.12 2.64 L-0.88 2.48 L-0.62 2.37 L-0.38 2.29 L-0.12 2.25 L0.12 2.25 L0.38 2.29 L0.62 2.37 L0.88 2.48 L1.12 2.64 L1.38 2.84 L1.62 3.07 Z" fill="#FFD166"/>
+                  <ellipse cx="-5" cy="-2" rx="1.8" ry="3" fill="#1E120D"/>
+                  <ellipse cx="5" cy="-2" rx="1.8" ry="3" fill="#1E120D"/>
+                  <path d="M-3.29 3.03 A3.5 3 0 0 0 3.29 3.03" fill="none" stroke="#1E120D" stroke-width="2" stroke-linecap="round"/>
                 </g>
               </g>
             </svg>
@@ -1516,7 +1571,7 @@ h2 {
         <p class="p-desc">A bright little spark who hypes you up and makes errands sound like an adventure.</p>
         <div class="p-foot">
           <div class="swatches"><span class="swatch" style="background: #1E120D" data-hex="background #1E120D" title="background #1E120D"></span><span class="swatch" style="background: #FF7A3D" data-hex="accent #FF7A3D" title="accent #FF7A3D"></span><span class="swatch" style="background: #FFEDE4" data-hex="text #FFEDE4" title="text #FFEDE4"></span><span class="swatch" style="background: #FFD166" data-hex="eyes #FFD166" title="eyes #FFD166"></span></div>
-          <code class="p-cmd">/persona ember</code>
+          <code class="p-cmd">"switch to Ember"</code>
         </div>
       </div>
       <div class="persona p-luna" style="--p-panel: #141828; --p-edge: #383f5e; --p-accent: #A5B4FF; --p-ink: #E7EBFA; --p-muted: #979baa; --p-bubble: #252b42; --p-bubble-edge: #343a57; --p-field: #0e111c">
@@ -1529,18 +1584,18 @@ h2 {
               <text class="lu-z" x="122" y="50" fill="#979baa" font-size="13">z</text>
               <text class="lu-z z2" x="132" y="40" fill="#979baa" font-size="10">z</text>
               <ellipse class="lu-shadow" cx="96" cy="116" rx="26" ry="4" fill="#000" opacity="0.35"/>
-              <g transform="translate(96 70) scale(1.6)">
+              <g transform="translate(96 72) scale(2)">
                 <g class="lu-breathe">
-                  <path d="M-18 16 V-6 A18 18 0 0 1 18 -6 V16 L12 11 L6 16 L0 11 L-6 16 L-12 11 Z" fill="#8895d4" stroke="#646e9e" stroke-width="1.5" stroke-linejoin="round"/>
-                  <g class="lu-closed" fill="none" stroke="#E7EBFA" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M-10 -4 Q-7 -1 -4 -4"/>
-                    <path d="M4 -4 Q7 -1 10 -4"/>
+                  <path d="M-16.41 9.66 L-16.59 9.34 L-16.76 9.03 L-16.91 8.71 L-17.04 8.38 L-17.15 8.05 L-17.24 7.72 L-17.31 7.39 L-17.36 7.05 L-17.39 6.70 L-17.40 6.36 L-17.39 6.00 L-17.37 5.65 L-17.32 5.29 L-17.25 4.93 L-17.17 4.56 L-17.06 4.19 L-16.94 3.81 L-16.80 3.45 L-16.64 3.11 L-16.47 2.78 L-16.28 2.47 L-16.08 2.17 L-15.86 1.89 L-15.62 1.62 L-15.38 1.38 L-15.11 1.14 L-14.83 0.92 L-14.53 0.72 L-14.22 0.53 L-13.89 0.36 L-13.55 0.20 L-13.19 0.06 L-12.81 -0.06 L-12.45 -0.21 L-12.11 -0.37 L-11.78 -0.55 L-11.47 -0.76 L-11.17 -0.98 L-10.89 -1.22 L-10.62 -1.48 L-10.38 -1.77 L-10.14 -2.07 L-9.92 -2.39 L-9.72 -2.73 L-9.53 -3.09 L-9.36 -3.46 L-9.20 -3.86 L-9.06 -4.28 L-8.94 -4.72 L-8.79 -5.15 L-8.63 -5.57 L-8.45 -5.98 L-8.24 -6.39 L-8.02 -6.79 L-7.78 -7.18 L-7.52 -7.56 L-7.23 -7.94 L-6.93 -8.30 L-6.61 -8.66 L-6.27 -9.02 L-5.91 -9.36 L-5.54 -9.70 L-5.14 -10.02 L-4.72 -10.34 L-4.28 -10.66 L-3.84 -10.95 L-3.39 -11.21 L-2.95 -11.45 L-2.49 -11.67 L-2.04 -11.87 L-1.57 -12.04 L-1.11 -12.19 L-0.64 -12.31 L-0.17 -12.41 L0.31 -12.49 L0.79 -12.55 L1.27 -12.58 L1.76 -12.59 L2.25 -12.57 L2.75 -12.53 L3.25 -12.47 L3.73 -12.39 L4.20 -12.29 L4.66 -12.16 L5.09 -12.02 L5.52 -11.86 L5.92 -11.68 L6.31 -11.48 L6.69 -11.27 L7.05 -11.03 L7.39 -10.77 L7.72 -10.49 L8.03 -10.20 L8.33 -9.88 L8.61 -9.54 L8.88 -9.19 L9.12 -8.81 L9.38 -8.46 L9.64 -8.12 L9.90 -7.80 L10.16 -7.51 L10.43 -7.23 L10.71 -6.97 L10.98 -6.73 L11.27 -6.52 L11.55 -6.32 L11.84 -6.14 L12.13 -5.98 L12.43 -5.84 L12.73 -5.71 L13.04 -5.61 L13.34 -5.53 L13.66 -5.47 L13.96 -5.39 L14.26 -5.29 L14.55 -5.16 L14.83 -5.02 L15.10 -4.86 L15.37 -4.68 L15.62 -4.48 L15.88 -4.27 L16.12 -4.03 L16.35 -3.77 L16.58 -3.49 L16.80 -3.20 L17.01 -2.88 L17.21 -2.54 L17.41 -2.19 L17.59 -1.81 L17.77 -1.43 L17.92 -1.05 L18.06 -0.66 L18.19 -0.27 L18.30 0.12 L18.39 0.52 L18.47 0.92 L18.53 1.33 L18.58 1.74 L18.61 2.15 L18.62 2.57 L18.62 2.99 L18.61 3.42 L18.58 3.85 L18.53 4.28 L18.47 4.72 L18.39 5.14 L18.30 5.56 L18.19 5.96 L18.06 6.35 L17.92 6.73 L17.77 7.10 L17.59 7.45 L17.41 7.80 L17.20 8.13 L16.98 8.45 L16.75 8.76 L16.50 9.05 L16.23 9.34 L15.95 9.61 L15.66 9.88 L15.34 10.12 L14.94 10.36 L14.45 10.58 L13.87 10.78 L13.20 10.97 L12.43 11.14 L11.58 11.30 L10.64 11.44 L9.61 11.56 L8.49 11.67 L7.28 11.77 L5.98 11.84 L4.59 11.91 L3.11 11.95 L1.54 11.98 L-0.12 12.00 L-1.88 12.00 L-3.53 11.98 L-5.08 11.94 L-6.54 11.88 L-7.90 11.80 L-9.16 11.71 L-10.32 11.59 L-11.39 11.45 L-12.36 11.30 L-13.23 11.12 L-14.00 10.93 L-14.68 10.71 L-15.26 10.48 L-15.74 10.22 L-16.12 9.95 Z" fill="#8895d4" stroke="#646e9e" stroke-width="1" stroke-linejoin="round"/>
+                  <g class="lu-closed" fill="none" stroke="#141828" stroke-width="2" stroke-linecap="round">
+                    <path d="M-7.2 0 H-2.8"/>
+                    <path d="M2.8 0 H7.2"/>
                   </g>
-                  <g class="lu-open" fill="#E7EBFA">
-                    <ellipse cx="-7" cy="-4" rx="2.8" ry="3.8"/>
-                    <ellipse cx="7" cy="-4" rx="2.8" ry="3.8"/>
+                  <g class="lu-open" fill="#141828">
+                    <ellipse cx="-5" cy="0" rx="1.8" ry="3"/>
+                    <ellipse cx="5" cy="0" rx="1.8" ry="3"/>
                   </g>
-                  <path d="M-3 5 Q0 7.5 3 5" fill="none" stroke="#141828" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M-3.29 5.03 A3.5 3 0 0 0 3.29 5.03" fill="none" stroke="#141828" stroke-width="2" stroke-linecap="round"/>
                 </g>
               </g>
             </svg>
@@ -1550,7 +1605,7 @@ h2 {
         <p class="p-desc">Soft, patient, unhurried. Talks about money without judgment and helps you breathe out.</p>
         <div class="p-foot">
           <div class="swatches"><span class="swatch" style="background: #141828" data-hex="background #141828" title="background #141828"></span><span class="swatch" style="background: #A5B4FF" data-hex="accent #A5B4FF" title="accent #A5B4FF"></span><span class="swatch" style="background: #E7EBFA" data-hex="text #E7EBFA" title="text #E7EBFA"></span></div>
-          <code class="p-cmd">/persona calm</code>
+          <code class="p-cmd">"switch to Luna"</code>
         </div>
       </div>
       <div class="persona p-assistant" style="--p-panel: #1E1E20; --p-edge: #3a3a3d; --p-accent: #8E8E93; --p-ink: #F2F2F7; --p-muted: #a1a1a5; --p-bubble: #2b2b2e; --p-bubble-edge: #373739; --p-field: #151516">
@@ -1572,12 +1627,12 @@ h2 {
         <p class="p-desc">No quirks, no puns, no ghost. Clear, neutral answers, all business.</p>
         <div class="p-foot">
           <div class="swatches"><span class="swatch" style="background: #1E1E20" data-hex="background #1E1E20" title="background #1E1E20"></span><span class="swatch" style="background: #8E8E93" data-hex="accent #8E8E93" title="accent #8E8E93"></span><span class="swatch" style="background: #F2F2F7" data-hex="text #F2F2F7" title="text #F2F2F7"></span></div>
-          <code class="p-cmd">/persona plain</code>
+          <code class="p-cmd">"talk like a professional"</code>
         </div>
       </div>
     </div>
 
-    <p class="persona-note">Pick your buddy during setup, then switch anytime by clicking a different one in Twin or typing <code>/persona &lt;name&gt;</code> with the lowercase name on each card. Pick nothing and you get Twin. Want no personality at all? <code>/persona plain</code> switches to Assistant, the no-frills fallback.</p>
+    <p class="persona-note">Pick your buddy during setup, then switch anytime by asking, for example "switch to Luna" or "be the spooky one". Ask "what personas are there" and tap one if you'd rather pick from the list. Typing <code>/persona</code> with the lowercase name from a card still works as a shortcut. Pick nothing and you get Twin.</p>
   </div>
 </section>
 
@@ -1688,7 +1743,7 @@ h2 {
 
 <footer>
   <div class="wrap">
-    <div class="footer-links"><a href="/docs">docs</a> · <a href="https://github.com/woustachemax/twin">github</a></div>
+    <div class="footer-links"><a href="docs/index.html">docs</a> · <a href="https://github.com/woustachemax/twin">github</a></div>
     <span class="made">made with &lt;3 by <a href="https://siddharththakkar.xyz" target="_blank" rel="noopener">woustachemax</a></span>
   </div>
 </footer>

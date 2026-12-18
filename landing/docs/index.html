@@ -351,13 +351,13 @@ td code { white-space: nowrap; }
 
 <div class="wrap">
   <nav>
-    <a href="/" class="logo"><span class="logo-dot"></span>twin</a>
+    <a href="../index.html" class="logo"><span class="logo-dot"></span>twin</a>
     <div class="nav-links">
-      <a href="/#day">a day with twin</a>
-      <a href="/#features">more stuff</a>
-      <a href="/#personas">personas</a>
-      <a href="/docs">docs</a>
-      <a href="/#get">download</a>
+      <a href="../index.html#day">a day with twin</a>
+      <a href="../index.html#features">more stuff</a>
+      <a href="../index.html#personas">personas</a>
+      <a href="../docs/index.html">docs</a>
+      <a href="../index.html#get">download</a>
       <a class="gh-btn" href="https://github.com/woustachemax/twin">★ github</a>
     </div>
   </nav>
@@ -377,7 +377,7 @@ td code { white-space: nowrap; }
       <a href="#first-run">first run</a>
       <a href="#ollama">local with ollama</a>
       <a href="#permissions">permissions</a>
-      <a href="#commands">commands &amp; hotkeys</a>
+      <a href="#commands">asking for things</a>
       <a href="#personas">personas</a>
       <a href="#providers">providers</a>
       <a href="#your-data">your data</a>
@@ -400,7 +400,7 @@ td code { white-space: nowrap; }
       <p>Downloads the latest release's <code>.dmg</code>, mounts it, copies <code>Twin.app</code> into <code>/Applications</code>, and clears the quarantine flag so Gatekeeper doesn't block the first launch. Safe to re-run: an existing install gets replaced, not skipped.</p>
 
       <h3>manual download</h3>
-      <p>Not keen on piping a script into <code>bash</code>? Grab the <code>.dmg</code> from the <a href="/#get">download section</a> on the landing page instead, and drag <code>Twin.app</code> into Applications yourself.</p>
+      <p>Not keen on piping a script into <code>bash</code>? Grab the <code>.dmg</code> from the <a href="../index.html#get">download section</a> on the landing page instead, and drag <code>Twin.app</code> into Applications yourself.</p>
 
       <h3>the gatekeeper warning</h3>
       <p>Twin ships ad-hoc signed, not notarized by Apple. On a Mac other than the one that built it, the first launch after a manual download gets blocked: <strong>"Twin can't be opened because Apple cannot check it for malicious software."</strong> Click Done, then:</p>
@@ -512,47 +512,37 @@ python3 buddy.py</pre>
     </section>
 
     <section id="commands">
-      <h2>commands &amp; hotkeys</h2>
-      <p>Everything Twin responds to, typed or held.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>action</th><th>how</th></tr></thead>
-          <tbody>
-            <tr><td>Show or hide Twin</td><td><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>space</kbd> from anywhere</td></tr>
-            <tr><td>Ask something</td><td>Type in the box and press Return</td></tr>
-            <tr><td>Move the widget</td><td>Drag it</td></tr>
-            <tr><td>List personas</td><td><code>/persona</code>, then click one to switch</td></tr>
-            <tr><td>Switch persona</td><td><code>/persona &lt;key&gt;</code>, for example <code>/persona gengar</code></td></tr>
-            <tr><td>Change provider or key</td><td><code>/setup</code></td></tr>
-            <tr><td>Catch up on today's Messages</td><td>"what did I miss?", "catch me up"</td></tr>
-            <tr><td>Ask about your screen</td><td>"what am I looking at?", "what's on my screen?"</td></tr>
-            <tr><td>Look up an SEC filing</td><td>"Tesla's last 10-K", "summarize Apple's most recent 8-K"</td></tr>
-            <tr><td>Read a document</td><td><code>/ingest &lt;path&gt;</code>, for example <code>/ingest ~/Downloads/receipt.jpg</code></td></tr>
-            <tr><td>Stop referencing that document</td><td><code>/forget</code></td></tr>
-            <tr><td>Check what would be redacted before sending</td><td><code>/redact-test &lt;text&gt;</code></td></tr>
-            <tr><td>Talk instead of typing</td><td>hold <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd>, or hold the dot by the input field</td></tr>
-            <tr><td>Turn spoken replies on or off</td><td><code>/voice on</code>, <code>/voice off</code> (off by default)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>asking for things</h2>
+      <p>Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>space</kbd> from anywhere, or click the Twin logo in the menu bar, and Twin slides in at the top right of your screen. Do it again and it slides away. Then type the way you would talk to a person. Twin works out which feature you mean, so there is no command list to learn.</p>
+      <ul>
+        <li><b>Personas.</b> "switch to Luna", "be the spooky one" and "can you talk like a professional" each change who you are talking to. "what personas are there" shows all five so you can tap one.</li>
+        <li><b>SEC filings.</b> "sec filings for Apple", "what did Tesla file recently" and "Apple's latest 10-Q" look up the company's most recent filing and summarize it. When you don't name a form, Twin uses the latest 10-K.</li>
+        <li><b>Calendar.</b> "what's on my calendar today", "am I free this afternoon" and "do I have anything later" answer from today's events.</li>
+        <li><b>Inbox.</b> "open my inbox", "any new emails?" and "show me emails from Jordan" open your mail inside the Twin window. Type in the box to search, and add from:name to filter by sender.</li>
+        <li><b>Important mail.</b> "what's my most important mail" ranks your inbox and shows the ten messages that matter most, each with a one line reason.</li>
+        <li><b>Missed mail.</b> "anything important in spam or trash" and "did I miss anything" look through Trash, Junk and archived mail for messages that never reached your inbox.</li>
+        <li><b>Inside an email.</b> With an email open, "summarize this email", "what do I need to do in this email" and "key facts in this email" do the same as the Summarize, Action items and Key facts buttons.</li>
+        <li><b>Your texts.</b> "what did I miss" catches you up on today's Messages. "summarize my messages with Alex" summarizes one thread after you agree to it the first time.</li>
+        <li><b>Your screen.</b> "what's on my screen" takes one quick look and describes it.</li>
+        <li><b>Documents.</b> "read ~/Downloads/receipt.jpg" loads a document so you can ask about it, and "forget the document" stops using it.</li>
+        <li><b>Voice.</b> "read your answers out loud" turns spoken replies on and "stop talking" turns them off. Hold <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>V</kbd>, or hold the dot by the input field, to talk instead of type.</li>
+        <li><b>Settings.</b> "change my AI provider" opens setup.</li>
+      </ul>
+      <p>When Twin knows what you want but something is off, like a persona that doesn't exist, it says so and shows the options to tap. Ask "what can you do" to see the list in the window.</p>
+      <p>Slash commands still work as shortcuts. <code>/persona luna</code>, <code>/voice on</code>, <code>/voice off</code>, <code>/setup</code>, <code>/ingest</code> followed by a path, <code>/forget</code> and <code>/redact-test</code> followed by some text each do the same as the sentences above.</p>
     </section>
 
     <section id="personas">
       <h2>personas</h2>
-      <p>Pick one during setup, or switch anytime with <code>/persona &lt;key&gt;</code>. Commands take the key, not the display name.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>key</th><th>name</th><th>character</th></tr></thead>
-          <tbody>
-            <tr><td><code>twin</code></td><td>Twin</td><td>Warm, cheerful, easygoing. The default.</td></tr>
-            <tr><td><code>gengar</code></td><td>Shade</td><td>Mischievous shadow-ghost, sly and teasing.</td></tr>
-            <tr><td><code>ember</code></td><td>Ember</td><td>Bright, energetic spark who hypes you up.</td></tr>
-            <tr><td><code>calm</code></td><td>Luna</td><td>Gentle, patient, soothing.</td></tr>
-            <tr><td><code>plain</code></td><td>Assistant</td><td>Neutral and professional, no quirks.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Luna is the only one that resizes: drag the grip in its bottom-right corner, anywhere between 360×350 and 640×720. It opens at 420×460 and remembers the size you leave it at until you quit. Every other persona stays a fixed 360×350 widget with no grip.</p>
+      <p>Pick one during setup, then ask for a different one whenever you like, by name or by description. "switch to Shade", "be the fire one" and "talk like a professional" all work.</p>
+      <ul>
+        <li><b>Twin</b> is warm, cheerful and easygoing, and it's the default. Its logo is a lime green bun.</li>
+        <li><b>Shade</b> is a sly, teasing ghost.</li>
+        <li><b>Ember</b> is an upbeat flame who hypes you up.</li>
+        <li><b>Luna</b> is a gentle, unhurried cloud.</li>
+        <li><b>Assistant</b> gives plain answers with no personality.</li>
+      </ul>
+      <p>Every persona uses the same window. It grows taller as a conversation gets longer and then scrolls, and switching persona repaints all of it in the new colors.</p>
     </section>
 
     <section id="providers">
@@ -581,6 +571,7 @@ python3 buddy.py</pre>
         <li><code>~/.twin/config.json</code>: your name, persona, provider, and setup state.</li>
       </ul>
       <p>Your API key sits separately, in the macOS Keychain, for the four cloud providers; Ollama has no key to store. There are no accounts, no sync, no analytics, and no Twin server. Everyone who installs Twin gets their own database, created in their own home folder.</p>
+      <p>Mail is read straight from Apple Mail's own files in <code>~/Library/Mail</code>, so Mail doesn't need to be open. That uses Full Disk Access, the same permission Twin uses for Messages. Twin copies Mail's index to a private temporary folder, loads it into memory and deletes the copy straight away. It never changes, moves or deletes anything in the mail store and never writes mail to disk. Ranking and searching run on your Mac. The one line reasons and the Summarize, Action items and Key facts buttons send only the message they are about, and only to the AI provider you picked, so with Ollama nothing about your mail leaves your Mac.</p>
       <p>Every insert into <code>twin.duckdb</code> also writes a row to its <code>access_log</code> table, recording what was read, when, and by which part of Twin.</p>
       <p>Conversation summaries ("summarize my messages with NAME") are the one exception that never touches this database: they're opt-in, and each one reads a single one-to-one Messages thread fresh at the time you ask, then sends it to your provider to write the summary. Nothing from that thread is written to <code>twin.duckdb</code>, <code>config.json</code>, or anywhere else on disk. See <a href="#ollama">running locally with Ollama</a> for the full behavior.</p>
 
@@ -692,7 +683,7 @@ python3 buddy.py</pre>
 
 <footer>
   <div class="wrap">
-    <div class="footer-links"><a href="/docs">docs</a> · <a href="https://github.com/woustachemax/twin">github</a></div>
+    <div class="footer-links"><a href="../docs/index.html">docs</a> · <a href="https://github.com/woustachemax/twin">github</a></div>
     <span class="made">made with &lt;3 by <a href="https://siddharththakkar.xyz" target="_blank" rel="noopener">woustachemax</a></span>
   </div>
 </footer>
